@@ -9,6 +9,8 @@ import {
   candidateFormControls,
   initialCandidateFormData,
 } from "@/utils";
+import { useUser } from "@clerk/nextjs";
+import { createProfile } from "@/actions";
 
 function OnBoard() {
   const [currentTab, setCurrentTab] = useState("candidate");
@@ -18,6 +20,10 @@ function OnBoard() {
   const [candidateFormData, setCandidateFormData] = useState(
     initialCandidateFormData,
   );
+
+  const currentAuthUser = useUser();
+  const {user} = currentAuthUser;
+
   const handleChange = (value) => {
     setCurrentTab(value);
   };
@@ -31,7 +37,15 @@ function OnBoard() {
   };
 
   async function createProfileAction () {
+    const data = {
+      recruiterInfo: recruiterFormData,
+      role: 'recruiter',
+      isPremiumUser: false,
+      userId: user?.id,
+      email: user?.primaryEmailAddress?.emailAddress
+    }
 
+    await createProfile(data,'/onboard')
   }
 
   return (

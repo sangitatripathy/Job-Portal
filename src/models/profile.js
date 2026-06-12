@@ -10,8 +10,8 @@ const ProfileSchema = new mongoose.Schema({
   memberShipEndDate: String,
   recruiterInfo: {
     name: String,
-    companyName: String,
-    companyRole: String,
+    companyname: String,
+    companyrole: String,
   },
   candidateInfo: {
     name: String,

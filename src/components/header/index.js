@@ -13,7 +13,7 @@ import { UserButton } from "@clerk/nextjs";
 import { Menu } from "lucide-react";
 import Link from "next/link";
 
-function Header({ user }) {
+function Header({ user, profileInfo }) {
   const menuItems = [
     {
       name: "Home",
@@ -38,7 +38,7 @@ function Header({ user }) {
     {
       name:"Activity",
       path:"/activity",
-      show: user,
+      show: profileInfo?.role === "candidate",
     },
     {
       name:"Membership",
@@ -77,7 +77,7 @@ function Header({ user }) {
                 }
                 return null;
               })}
-              <UserButton afterSignOutUrl="/" />
+              {user && <UserButton afterSignOutUrl="/" />}
             </div>
           </SheetContent>
         </Sheet>
@@ -102,7 +102,7 @@ function Header({ user }) {
             }
             return null;
           })}
-          <UserButton afterSignOutUrl="/" />
+          {user && <UserButton afterSignOutUrl="/" />}
         </nav>
       </header>
     </div>
